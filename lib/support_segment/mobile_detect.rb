@@ -3,8 +3,8 @@ module SupportSegment
     class Constraint
           
       def matches?(request)
-        return false if request.cookies[:full_site_form_mobile] || request.host.match(/^m./)
-        request.user_agent.to_s.match(/Mobile/)
+        return false if request.cookies[:full_site_form_mobile] || request.host.match?(/^m\./)
+        request.user_agent.to_s.match?(/Mobile/)
       end
       
     end
@@ -20,9 +20,9 @@ module SupportSegment
       def call(env)
         begin
           request = Rack::Request.new(env)
-          if request.host.match(/^m./)
+          if request.host.match?(/^m\./)
             request.params[:format] = :mobile
-            request.env["action_dispatch.request.formats"] = [Mime::Type.lookup_by_extension(:mobile)]
+            request.env["action_dispatch.request.formats"] = [Mime[:mobile]]
           end
 
           return @app.call(env)

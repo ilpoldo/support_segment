@@ -6,5 +6,3 @@ class Foo < ActiveRecord::Base
   has_many :bazs, -> { extending Baz.sti_association_extensions }
 
 end
-
-require_dependency 'bar'

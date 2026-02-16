@@ -25,13 +25,13 @@ describe SupportSegment::MobileDetect do
 
   it "redirects to the m subdomain if the user agent is mobile" do
     iPhone_4_user_agent = "Mozilla/5.0 (iPhone; CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A405 Safari/7534.48.3"
-    get "http://example.com", {}, {'HTTP_USER_AGENT' => iPhone_4_user_agent}
+    get "http://example.com", headers: {'HTTP_USER_AGENT' => iPhone_4_user_agent}
     expect(response).to redirect_to("http://m.example.com")
   end
 
   it "redirects any path to the m subdomain if the user agent is mobile" do
     iPhone_4_user_agent = "Mozilla/5.0 (iPhone; CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A405 Safari/7534.48.3"
-    get "http://example.com/foo", {}, {'HTTP_USER_AGENT' => iPhone_4_user_agent}
+    get "http://example.com/foo", headers: {'HTTP_USER_AGENT' => iPhone_4_user_agent}
     expect(response).to redirect_to("http://m.example.com/foo")
   end
 

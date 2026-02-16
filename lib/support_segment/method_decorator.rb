@@ -19,13 +19,13 @@ module SupportSegment
 
       define_method(method) do |*args|
         if [:before, :around].include? callback
-          self.instance_eval &block
+          self.instance_eval(&block)
         end
 
-        old_method.bind(self).call(*args)
-        
+        old_method.bind_call(self, *args)
+
         if [:after, :around].include? callback
-          self.instance_eval &block
+          self.instance_eval(&block)
         end
       end
     end

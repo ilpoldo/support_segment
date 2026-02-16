@@ -14,18 +14,16 @@ Gem::Specification.new do |s|
   s.description = "Support modules for rails applications."
   s.license     = "MIT"
 
+  s.required_ruby_version = ">= 3.0"
+
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.rdoc"]
 
-  s.add_dependency "rails", ">= 4.1.8"
-  
+  s.add_dependency "rails", ">= 7.0"
+
   s.add_development_dependency 'sqlite3'
   s.add_development_dependency 'rspec-rails'
   s.add_development_dependency 'rspec-collection_matchers'
   s.add_development_dependency 'capybara'
-  s.add_development_dependency 'poltergeist'
-
-  s.add_development_dependency 'rb-fsevent'
-  s.add_development_dependency 'guard-rspec'
 
   s.add_development_dependency 'pry'
 end

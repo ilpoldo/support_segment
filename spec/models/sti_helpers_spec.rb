@@ -2,6 +2,8 @@ require 'spec_helper'
 require 'support_segment/sti_helpers'
 
 describe SupportSegment::StiHelpers do
+  # STI subclasses must be loaded so the inherited hook fires and defines scopes
+  before(:all) { Bar; Bazinga; Bazaar }
 
   it "adds scopes" do
     expect(Foo).to respond_to(:bars)

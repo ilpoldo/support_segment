@@ -1,4 +1,4 @@
-class CreateBazs < ActiveRecord::Migration
+class CreateBazs < ActiveRecord::Migration[5.0]
   def change
     create_table :bazs do |t|
       t.string :type
